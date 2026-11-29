@@ -71,7 +71,7 @@ module_source() {
 
 is_removed_module() {
     case "$1/$2" in
-        system_dlkm/tls.ko|vendor_dlkm/iommu_engine.ko|vendor_dlkm/iommu_test.ko)
+        system_dlkm/tls.ko|vendor_dlkm/iommu_engine.ko|vendor_dlkm/iommu_test.ko|vendor_dlkm/xm_power.ko)
             return 0
             ;;
         *)
@@ -191,9 +191,10 @@ done
 shopt -u nullglob
 
 cp -f -- "$SI_HAPTIC_SOURCE" vendor_dlkm/si_haptic.ko
-rm -f system_dlkm/tls.ko vendor_dlkm/iommu_engine.ko vendor_dlkm/iommu_test.ko
+rm -f system_dlkm/tls.ko vendor_dlkm/iommu_engine.ko vendor_dlkm/iommu_test.ko vendor_dlkm/xm_power.ko
 sed -i '/^tls[.]ko$/d' modules.load.system
 sed -i '/^touch_boost[.]ko$/d' modules.load.vendor
+sed -i '/^xm_power[.]ko$/d' modules.load.vendor
 if ! grep -Fxq "si_haptic.ko" modules.load.vendor; then
     echo "si_haptic.ko" >> modules.load.vendor
 fi
