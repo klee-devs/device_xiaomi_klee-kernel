@@ -6,7 +6,6 @@ cfg80211.ko
 mac80211.ko
 spmi-mtk-mpu.ko
 mtk_ccuv.ko
-trace_mmstat.ko
 clk-dbg-mt6899.ko
 mtk_et.ko
 mtk-vow.ko
