@@ -71,7 +71,7 @@ module_source() {
 
 is_removed_module() {
     case "$1/$2" in
-        system_dlkm/tls.ko|vendor_dlkm/iommu_engine.ko|vendor_dlkm/iommu_test.ko)
+        system_dlkm/tls.ko|vendor_dlkm/iommu_engine.ko|vendor_dlkm/iommu_test.ko|vendor_dlkm/emi-fake-eng.ko)
             return 0
             ;;
         *)
@@ -95,7 +95,6 @@ for TARGET in system_dlkm vendor_dlkm vendor_ramdisk; do
     done
 done
 shopt -u nullglob
-SI_HAPTIC_SOURCE="$(module_source si_haptic.ko vendor_dlkm)"
 
 if [ ! -f "$DIST_DIR/Image.lz4" ]; then
     error "Missing Image.lz4 from this build"
@@ -190,13 +189,8 @@ for TARGET in system_dlkm vendor_dlkm vendor_ramdisk; do
 done
 shopt -u nullglob
 
-cp -f -- "$SI_HAPTIC_SOURCE" vendor_dlkm/si_haptic.ko
-rm -f system_dlkm/tls.ko vendor_dlkm/iommu_engine.ko vendor_dlkm/iommu_test.ko
+rm -f system_dlkm/tls.ko vendor_dlkm/iommu_engine.ko vendor_dlkm/iommu_test.ko vendor_dlkm/emi-fake-eng.ko
 sed -i '/^tls[.]ko$/d' modules.load.system
-sed -i '/^touch_boost[.]ko$/d' modules.load.vendor
-if ! grep -Fxq "si_haptic.ko" modules.load.vendor; then
-    echo "si_haptic.ko" >> modules.load.vendor
-fi
 
 # Strip debug information, then sign with the certificate embedded in Image.
 # This preserves compact modules without discarding their valid signatures.
